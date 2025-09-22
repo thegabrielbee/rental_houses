@@ -1,0 +1,46 @@
+services:
+  database:
+    image: postgres:latest
+    restart: always
+    ports:
+      - ${DB_PORT}:${DB_PORT}
+    volumes:
+      - postgres-volume:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: ${DB_USER_NAME}
+      POSTGRES_PASSWORD: ${DB_USER_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+      PGPORT: ${DB_PORT}
+    networks:
+      - database_ntw
+
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - ${CUSTOMER_APP_BACKEND_PORT}:${CUSTOMER_APP_BACKEND_PORT}
+    networks:
+      - database_ntw
+      - backend_ntw
+    environment:
+      - BACKEND_PORT=${BACKEND_PORT}
+      - DB_DRIVE_NAME=${DB_DRIVE_NAME}
+      - DB_USER_NAME=${DB_USER_NAME}
+      - DB_USER_PASSWORD=${DB_USER_PASSWORD}
+      - DB_PORT=${DB_PORT}
+      - DB_NAME=${DB_NAME}
+      - DB_SSL_MODE=${DB_SSL_MODE}
+      - DB_HOST=${DB_HOST}
+    depends_on:
+      - database
+    volumes:
+      - ./backend_ntw:/app
+
+networks:
+  database_ntw:
+    driver: bridge
+  backend_ntw:
+    driver: bridge
+
+volumes:
+  postgres-volume:

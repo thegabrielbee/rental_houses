@@ -1,0 +1,25 @@
+Tenant could lease a property 
+
+Landlord could register a property
+POST /property
+{
+    title: str
+    price: float
+    bedroomQty: int
+    squareMeters: int
+    type: str [house, apartment]
+    availableItems: str[]
+}
+frontend -> backend -> Database -> Blockchain
+
+-- Send Photos Later
+
+Landlord could rent a property
+POST /rent
+{
+    propertyId: str
+    availableStartDate: date -- optional
+}
+
+Landlord could set a property to not available
+PUT /unable-property/:propertyId: str
